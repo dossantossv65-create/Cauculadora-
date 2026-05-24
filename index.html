@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+        body { background-color: #000; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: sans-serif; }
+        .calc-container { width: 340px; padding: 20px; color: #f4c2c8; }
+        
+        #display-area { height: 160px; display: flex; align-items: flex-end; justify-content: flex-end; }
+        #display { background: transparent; border: none; color: #fff; font-size: 3rem; text-align: right; width: 100%; outline: none; }
+        
+        .toolbar { display: flex; justify-content: space-between; padding: 10px 5px 20px 5px; border-bottom: 1px solid #333; margin-bottom: 20px; font-size: 1.2rem; color: #f4c2c8; font-family: monospace; }
+        
+        .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        button { border: none; border-radius: 50%; width: 68px; height: 68px; font-size: 1.6rem; background-color: #2e262a; color: #f4c2c8; cursor: pointer; }
+        button.equal { background-color: #a84775; color: white; }
+        button.c { color: #ff6e6e; }
+    </style>
+</head>
+<body>
+
+<div class="calc-container">
+    <div id="display-area">
+        <input type="text" id="display" placeholder="">
+    </div>
+
+    <div class="toolbar">
+        <span>(L)</span>
+        <span>III</span>
+        <span>√πe=</span>
+        <span onclick="backspace()" style="cursor: pointer;">[X]</span>
+    </div>
+    
+    <div class="buttons">
+        <button class="c" onclick="clearDisplay()">C</button>
+        <button onclick="insert('(')">(</button>
+        <button onclick="insert(')')">)</button>
+        <button onclick="insert('/')">÷</button>
+        <button onclick="insert('7')">7</button>
+        <button onclick="insert('8')">8</button>
+        <button onclick="insert('9')">9</button>
+        <button onclick="insert('*')">×</button>
+        <button onclick="insert('4')">4</button>
+        <button onclick="insert('5')">5</button>
+        <button onclick="insert('6')">6</button>
+        <button onclick="insert('-')">-</button>
+        <button onclick="insert('1')">1</button>
+        <button onclick="insert('2')">2</button>
+        <button onclick="insert('3')">3</button>
+        <button onclick="insert('+')">+</button>
+        <button onclick="insert('+/-')">+/-</button>
+        <button onclick="insert('0')">0</button>
+        <button onclick="insert('.')">,</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+    
+    function insert(val) { display.value += val; }
+    function clearDisplay() { display.value = ''; }
+    function backspace() { display.value = display.value.slice(0, -1); }
+
+    function calculate() {
+        const valor = display.value;
+        
+        // Atalho YouTube
+        if (valor === "123") {
+            window.open("https://www.youtube.com", "_blank");
+            display.value = "";
+            return;
+        }
+
+        // Atalho Free Fire
+        if (valor === "401") {
+            window.location.href = "intent://#Intent;scheme=freefire;package=com.dts.freefireth;end";
+            display.value = "";
+            return;
+        }
+
+        // Cálculo normal
+        try {
+            const res = new Function('return ' + valor.replace('×', '*').replace('÷', '/'))();
+            display.value = res;
+        } catch {
+            display.value = "";
+        }
+    }
+</script>
+
+</body>
+</html>
